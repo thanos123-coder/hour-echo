@@ -1,0 +1,83 @@
+{
+  "title": "The missing provider slip arrives",
+  "note": "Oak submits a matching 60-minute provider slip for E6. Oak earns 135 minutes in total, Ash spends 60 and E5 remains on hold.",
+  "input": {
+    "slips": [
+      {
+        "slip": "P1",
+        "exchange": "E4",
+        "side": "provider",
+        "person": "Oak",
+        "partner": "Elm",
+        "day": "2026-03-07",
+        "minutes": 75
+      },
+      {
+        "slip": "R1",
+        "exchange": "E4",
+        "side": "recipient",
+        "person": "Elm",
+        "partner": "Oak",
+        "day": "2026-03-07",
+        "minutes": 75
+      },
+      {
+        "slip": "P2",
+        "exchange": "E5",
+        "side": "provider",
+        "person": "Elm",
+        "partner": "Pine",
+        "day": "2026-03-12",
+        "minutes": 40
+      },
+      {
+        "slip": "R2",
+        "exchange": "E5",
+        "side": "recipient",
+        "person": "Pine",
+        "partner": "Elm",
+        "day": "2026-03-12",
+        "minutes": 45
+      },
+      {
+        "slip": "R3",
+        "exchange": "E6",
+        "side": "recipient",
+        "person": "Ash",
+        "partner": "Oak",
+        "day": "2026-03-13",
+        "minutes": 60
+      },
+      {
+        "slip": "P3",
+        "exchange": "E6",
+        "side": "provider",
+        "person": "Oak",
+        "partner": "Ash",
+        "day": "2026-03-13",
+        "minutes": 60
+      }
+    ]
+  },
+  "table": "balances",
+  "expected": [
+    {
+      "member": "Oak",
+      "earned": 135,
+      "spent": 0,
+      "change": 135
+    },
+    {
+      "member": "Elm",
+      "earned": 0,
+      "spent": 75,
+      "change": -75
+    },
+    {
+      "member": "Ash",
+      "earned": 0,
+      "spent": 60,
+      "change": -60
+    }
+  ]
+}

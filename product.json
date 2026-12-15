@@ -1,0 +1,32 @@
+{
+  "name": "Hour Echo",
+  "slug": "hour-echo",
+  "job": "Reconcile independently submitted timebank slips and identify which exchanges require a second look.",
+  "category": "Community operations",
+  "color": "#275898",
+  "tint": "#e4effe",
+  "story": "As a timebank coordinator, reconcile slips collected separately at month end. If both sides report 75 minutes for exchange E4, credit the provider 75 minutes and debit the recipient 75. A second provider slip should put that entire exchange under review.",
+  "tables": {
+    "slips": "Give each slip a unique slip code. Record the shared exchange code, side as provider or recipient, person as the reporting member alias, partner as the other alias, day as YYYY-MM-DD and minutes as a positive whole number. Use the same aliases throughout."
+  },
+  "method": "Group slips by exchange. Require exactly one report from each side, different members, reversed aliases, matching day and equal minutes. Quarantine the whole group on any failure. For confirmed pairs add minutes once to the provider and subtract once from the recipient. The signed total across members must be zero.",
+  "handoff": "Review confirmed before posting. Trace exceptions to their slip codes and ask the affected members to clarify. Check balances for each member’s signed change and rerun after correcting an entry.",
+  "limits": "Matching claims cannot establish that an exchange took place. Two copies of a transaction with different exchange codes can escape detection. Opening balances remain outside this reconciliation.",
+  "checks": "Two agreeing 75-minute slips create opposite changes totaling zero. A missing partner report, duplicate side or five-minute difference produces no balance movement.",
+  "pilot": "Reconcile a closed month and compare the number of manual investigations and confirmed minutes with the coordinator’s ledger.",
+  "review": {
+    "change": "Added provider and recipient counts to each cross-code review, including repeated reports with no opposite slip.",
+    "guide": "Read repeatedSide in crossCodeReview and compare providerCount with recipientCount. The unmatched counts show the surplus that would remain even if every opposite claim could pair.",
+    "test": "Three provider claims and no recipient report show three unmatched providers. Adding two recipient reports leaves one excess provider while all claims stay held.",
+    "limit": "Counts describe possible pairings. Two similar reports can refer to separate work, so neither a duplicate nor a payment is established."
+  },
+  "upgrade": {
+    "table": "crossCodeReview",
+    "title": "Check single slips across exchange codes",
+    "guide": "Use the provider and recipient codes to find the original slips. Verify ambiguous alternatives and any match under compareWithConfirmed before correcting the input.",
+    "example": "A matching 60-minute Oak provider slip under E7 points to the recipient slip under E6. Both remain held and E4 remains the only confirmed exchange.",
+    "change": "Added exact cross-code review of single claims with uniqueness checks in both directions and a warning about confirmed activity.",
+    "limit": "Only one-slip exchanges with exact participants, date and minutes are considered. No link posts to the ledger."
+  },
+  "tip": "Compare the slip IDs in possible duplicates before posting balances. A repeated exchange can double both entries while the ledger still sums to zero."
+}
